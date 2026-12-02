@@ -1,0 +1,197 @@
+/* Rabbit Holes bookshelf (built by /scripts/bookshelf.js from the Reading list). */
+
+.bs { margin: .75rem 0 1.25rem; }
+
+.bs-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  min-height: 13.5rem;
+  padding: 1.75rem 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.bs-plank {
+  height: 12px;
+  margin-top: -1px;
+  border-radius: 3px;
+  background: var(--rule-strong);
+  box-shadow: 0 7px 0 -3px color-mix(in srgb, var(--rule-strong) 60%, var(--bg)), 0 14px 18px -12px rgba(0, 0, 0, .45);
+}
+
+/* ---- book spines ---- */
+.bs-book {
+  --spine: #6b6f7a;
+  --spine-ink: #f4efe4;
+  --spine-h: 160px;
+  --spine-w: 40px;
+  flex: none;
+  position: relative;
+  width: var(--spine-w);
+  height: var(--spine-h);
+  padding: 12px 4px;
+  border: 0;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, .14) 0 3px, transparent 3px calc(100% - 4px), rgba(0, 0, 0, .22) calc(100% - 4px)),
+    var(--spine);
+  color: var(--spine-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s;
+}
+/* decorative bands near the top and bottom of each spine */
+.bs-book::before,
+.bs-book::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  opacity: .5;
+}
+.bs-book::before { top: 9px; }
+.bs-book::after { bottom: 9px; }
+
+.bs-spine-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* reads bottom to top, like most spines */
+  font-family: var(--font-serif);
+  font-size: .8rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-align: center;
+  max-height: calc(var(--spine-h) - 30px);
+  overflow: hidden;
+}
+
+.bs-book:hover { transform: translateY(-7px); }
+.bs-book[aria-pressed="true"] {
+  transform: translateY(-18px);
+  box-shadow: 0 16px 18px -14px rgba(0, 0, 0, .6);
+}
+.bs-book:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
+
+/* ---- decorations ---- */
+.bs-bookend {
+  flex: none;
+  width: 12px;
+  height: 92px;
+  margin-left: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--rule-strong);
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, .12);
+}
+.bs-gap { flex: 1 0 1.5rem; }
+
+.bs-cat {
+  flex: none;
+  width: 84px;
+  height: auto;
+  overflow: visible;
+  --metal: color-mix(in srgb, var(--accent) 16%, #d6dbe3);
+  --metal-dark: color-mix(in srgb, var(--accent) 28%, #8c95a5);
+  --led: color-mix(in srgb, var(--accent) 45%, #ffffff);
+}
+.bs-cat path, .bs-cat ellipse, .bs-cat rect, .bs-cat circle { stroke: var(--cat-ink); stroke-width: 3; stroke-linejoin: round; }
+.bs-cat-body, .bs-cat-face, .bs-cat-ear, .bs-cat-paw { fill: var(--metal); }
+.bs-cat-seam { fill: none; stroke: var(--metal-dark) !important; stroke-width: 2.5 !important; stroke-linecap: round; }
+.bs-cat-tail path { fill: none; stroke: var(--metal-dark) !important; stroke-width: 8 !important; stroke-linecap: round; stroke-dasharray: 8 3.5; }
+.bs-cat-antenna { fill: none; stroke-linecap: round; }
+.bs-cat-bulb { fill: var(--led); stroke-width: 2.5 !important; }
+.bs-cat-visor { fill: #161c26; }
+.bs-cat-eyes circle { fill: var(--led); stroke: none !important; }
+.bs-cat-tail, .bs-cat-head, .bs-cat-eyes { transform-box: fill-box; }
+.bs-cat-tail { transform-origin: 0% 100%; }
+.bs-cat-head { transform-origin: 50% 100%; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.bs-cat-eyes { transform-origin: 50% 50%; }
+.bs:hover .bs-cat-head { transform: rotate(-7deg); } /* curious head tilt */
+
+.bs-plant {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 78px;
+  margin-left: 6px;
+}
+.bs-pot {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  width: 28px;
+  height: 26px;
+  border-radius: 2px 2px 9px 9px;
+  background: #c8714a;
+  box-shadow: inset 0 4px 0 rgba(0, 0, 0, .12);
+}
+.bs-leaf {
+  position: absolute;
+  bottom: 20px;
+  left: 17px;
+  width: 11px;
+  height: 36px;
+  border-radius: 50%;
+  background: #5c9a73;
+  transform-origin: 50% 100%;
+}
+.bs-leaf-1 { transform: rotate(-32deg); }
+.bs-leaf-2 { height: 46px; background: #6fae86; }
+.bs-leaf-3 { transform: rotate(30deg); background: #4f8a66; }
+
+/* ---- the selected book's details, under the shelf ---- */
+.bs-detail { margin-top: .25rem; }
+/* the list items are display:flex in the page styles, which beats [hidden] */
+.bs-detail > li[hidden] { display: none !important; }
+.bs-hint {
+  list-style: none;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  padding: .75rem 0 .25rem;
+}
+.bs-hint::before { content: "↑ "; color: var(--accent); font-style: normal; }
+.bs-detail > li.bs-open {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs-book { animation: bs-drop .6s cubic-bezier(.3, .7, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+  .bs-cat-tail { animation: bs-tail 3.2s ease-in-out infinite; }
+  .bs-cat-eyes { animation: bs-blink 4.5s steps(1, end) infinite; }
+  .bs-cat-bulb { animation: bs-bulb 2.4s steps(1, end) infinite; }
+  .bs-plant { animation: bs-sway 5s ease-in-out infinite; transform-origin: 50% 100%; }
+  .bs-detail > li.bs-open { animation: bs-rise .35s cubic-bezier(.3, .7, .4, 1); }
+}
+@keyframes bs-drop {
+  from { transform: translateY(-46px); opacity: 0; }
+  70% { transform: translateY(3px); opacity: 1; }
+}
+@keyframes bs-tail {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-14deg); }
+}
+@keyframes bs-blink {
+  0%, 92% { transform: scaleY(1); }
+  93%, 96% { transform: scaleY(.15); }
+}
+@keyframes bs-bulb {
+  0%, 70% { opacity: 1; }
+  71%, 85% { opacity: .35; }
+}
+@keyframes bs-sway {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes bs-rise {
+  from { opacity: 0; transform: translateY(-6px); }
+}
