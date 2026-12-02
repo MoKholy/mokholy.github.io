@@ -359,10 +359,10 @@ a.pub-badge--arxiv::before {
 .rh-genres .tag, .lr-genres .tag { font-size: .68rem; line-height: 1.5; }
 
 /* ---------- Rabbit Holes: artist photos ---------- */
-/* Round, like Spotify shows artists (the square thumb is for other items). */
+/* Rounded squares, a little smaller than the default thumbnail. */
 .rh-thumb.rh-artist {
   width: 4rem;
   height: 4rem;
-  border-radius: 50%;
+  border-radius: 8px;
   box-shadow: 0 0 0 1px var(--rule);
 }
