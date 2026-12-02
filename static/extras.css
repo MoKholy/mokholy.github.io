@@ -366,3 +366,16 @@ a.pub-badge--arxiv::before {
   border-radius: 8px;
   box-shadow: 0 0 0 1px var(--rule);
 }
+
+/* ---------- SPOT AI Lab icon before links to the lab ---------- */
+/* Shows the shield from the lab's logo (its left square) at text height,
+   so every "SPOT AI Lab" link gets it without touching the pages. */
+a[href^="https://nilslukas.github.io/group.html"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .28em;
+  vertical-align: -.22em;
+  background: url("https://nilslukas.github.io/images/spot_lab_logo.png") left center / auto 100% no-repeat;
+}
