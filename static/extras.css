@@ -1,0 +1,284 @@
+/* Additions on top of the Astro build (GitHub Pages version). */
+
+/* ---------- Spotify embeds ---------- */
+/* Block-level iframes with an explicit height, so the player never collapses
+   into Spotify's compact bar with an empty box underneath. */
+.lr-embed iframe,
+.rh-player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+.lr-embed { line-height: 0; }
+
+/* ---------- Publication badges ---------- */
+/* Venue / arXiv / Under Review shown as boxes instead of small italic text.
+   Use exactly one status box per paper: the venue box if published, the
+   Under Review box if under review, and the arXiv box only for a plain
+   preprint. Each paper links to the paper once: the official version if it
+   has one, otherwise arXiv. Never both.
+   Markup: <span class="pub-badges"> with
+     <span class="pub-badge pub-badge--venue">Venue</span>
+     <a class="pub-badge pub-badge--arxiv" href="…">arXiv</a>
+     <span class="pub-badge pub-badge--review">Under Review</span>          */
+.pub-meta { gap: .55rem .9rem; }
+.pub-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.pub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-family: var(--font-sans);
+  font-size: .86rem;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: .3rem .7rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 7px;
+  background: var(--highlight);
+  color: var(--text);
+  text-decoration: none;
+}
+.pub-badge--arxiv {
+  --arxiv: #b31b1b;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  letter-spacing: .02em;
+  border-color: color-mix(in srgb, var(--arxiv) 55%, transparent);
+  background: color-mix(in srgb, var(--arxiv) 9%, transparent);
+  color: var(--arxiv);
+  transition: background-color .2s, border-color .2s;
+}
+a.pub-badge--arxiv:hover {
+  border-color: var(--arxiv);
+  background: color-mix(in srgb, var(--arxiv) 16%, transparent);
+}
+.pub-badge--review {
+  --review: #9a6a00;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  letter-spacing: .02em;
+  border: 1px dashed color-mix(in srgb, var(--review) 70%, transparent);
+  background: color-mix(in srgb, var(--review) 9%, transparent);
+  color: var(--review);
+}
+.pub-badge--review::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+[data-theme=dark] .pub-badge--arxiv { --arxiv: #f07a72; }
+[data-theme=dark] .pub-badge--review { --review: #e5b84f; }
+.pub-meta .pub-y { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Scratched cat: proud skeleton ---------- */
+/* Scratching the fur off reveals the skeleton striking a "ta-da" pose:
+   "I like to look under the hood." */
+.cat[data-state=proud] .fur { opacity: 0; }
+.cat[data-state=proud] .wave { animation: none; }
+.cat[data-state=proud] .sk-arm-wave { transform: rotate(-14deg); }   /* left arm: up high */
+.cat[data-state=proud] .sk-arm-down { transform: rotate(-122deg); }  /* right arm: up too */
+.cat[data-state=proud] .sk-leg-l { transform: translate(-3px) rotate(-5deg); } /* wide stance */
+.cat[data-state=proud] .sk-leg-r { transform: translate(3px) rotate(5deg); }
+.cat[data-state=proud] .bones { transform: scale(1.04); }             /* chest out */
+.cat .skull {
+  transform-box: view-box;
+  transform-origin: 120px 140px;
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.cat[data-state=proud] .skull { transform: rotate(-5deg) translateY(-2px); } /* chin up */
+.cat[data-state=proud] .glint { r: 4.6px; }                           /* sparkly eyes */
+
+.proud-extra { opacity: 0; transition: opacity .2s; pointer-events: none; }
+.cat[data-state=proud] .proud-extra { opacity: 1; }
+.proud-extra .sparkle {
+  fill: #f4c542;
+  stroke: var(--cat-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat[data-state=proud] .cat-svg { animation: proud-hop .7s cubic-bezier(.3, .7, .4, 1); }
+  .cat[data-state=proud] .sparkle { animation: sparkle-pop .5s cubic-bezier(.34, 1.56, .64, 1) both, sparkle-twinkle 1.4s ease-in-out .5s infinite; }
+  .cat[data-state=proud] .sparkle-1 { animation-delay: .08s, .6s; }
+  .cat[data-state=proud] .sparkle-2 { animation-delay: .16s, .75s; }
+  .cat[data-state=proud] .sparkle-3 { animation-delay: .24s, .9s; }
+}
+@keyframes proud-hop {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-10px); }
+  60% { transform: translateY(0) scale(1.02, .98); }
+  80% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes sparkle-pop {
+  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes sparkle-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(.7) rotate(20deg); }
+}
+
+/* The scratched-cat lines are longer than "Scratch me!" and wrap onto up to
+   three lines; reserve that room so the cat doesn't jump when they appear. */
+.intro-cat .cat-label {
+  min-height: 5.6rem;
+  align-items: flex-start;
+  max-width: 15.5rem;
+}
+.intro-cat .cat-label .cat-arrow { flex: none; }
+
+/* ---------- Robot cat skin ---------- */
+/* Turned on by data-skin="robot" on the cat's <figure> in index.html.
+   Remove that attribute to get the original furry cat back.
+   Colours follow the site palette (purple / orange / burgundy). */
+.robot-only { display: none; }
+.cat[data-skin=robot] .robot-only { display: inline; }
+
+.cat[data-skin=robot] {
+  --robot-metal: color-mix(in srgb, var(--accent) 16%, #d6dbe3);
+  --robot-metal-dark: color-mix(in srgb, var(--accent) 28%, #8c95a5);
+  --robot-led: color-mix(in srgb, var(--accent) 45%, #ffffff);
+  --robot-screen: #161c26;
+  /* outer shell */
+  --cat-fur: var(--robot-metal);
+  --cat-fur-shade: var(--robot-metal-dark);
+  --cat-belly: #eef1f5;
+  --cat-pink: var(--robot-led); /* inner ears + cheek lights */
+  /* under the hood: steel endoskeleton on a blueprint */
+  --bone: #c9d0da;
+  --xray: color-mix(in srgb, var(--accent) 14%, transparent);
+  --xray-line: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+[data-theme=dark] .cat[data-skin=robot] { --cat-belly: #c4cbd6; }
+
+/* cat-only details off */
+.cat[data-skin=robot] .fur .stripe { display: none; }
+.cat[data-skin=robot] .eye-glint circle[fill="#fff"] { display: none; }
+.cat[data-skin=robot] .fur path[fill="#e07b6a"] { fill: var(--robot-metal-dark); }
+/* segmented cable tail */
+.cat[data-skin=robot] .fur > .coat-stroke[stroke-width="11"] { stroke-dasharray: 9 4; stroke-linecap: butt; }
+
+/* visor eyes with LED pupils (these are what follow the cursor) */
+.cat[data-skin=robot] .eye > ellipse { fill: #222b38; }
+.robot-visor { fill: var(--robot-screen); stroke: var(--cat-ink); stroke-width: 4; }
+.robot-led { fill: var(--robot-led); }
+.robot-led-halo { fill: var(--robot-led); opacity: .28; }
+.robot-led-spec { fill: #fff; opacity: .9; }
+
+.robot-seam { fill: none; stroke: var(--robot-metal-dark); stroke-width: 2.5; stroke-linecap: round; }
+.robot-rivet { fill: var(--robot-metal-dark); stroke: var(--cat-ink); stroke-width: 1.5; }
+.robot-bulb { fill: var(--robot-led); stroke: var(--cat-ink); stroke-width: 3.5; }
+.robot-core-ring { fill: var(--robot-screen); stroke: var(--cat-ink); stroke-width: 3; }
+.robot-core { fill: var(--robot-led); transform-box: fill-box; transform-origin: 50% 50%; }
+.cat[data-skin=robot] .glint { fill: var(--robot-led); } /* endoskeleton eye lights */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat[data-skin=robot] .robot-bulb { animation: robot-blink 2.4s steps(1, end) infinite; }
+  .cat[data-skin=robot] .robot-core { animation: robot-pulse 2.2s ease-in-out infinite; }
+}
+@keyframes robot-blink {
+  0%, 70% { opacity: 1; }
+  71%, 85% { opacity: .35; }
+  86%, 100% { opacity: 1; }
+}
+@keyframes robot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(.78); opacity: .7; }
+}
+
+/* ---------- Petting: stroke the top of the head ---------- */
+.happy-eyes { opacity: 0; transition: opacity .15s; }
+.happy-eyes path { fill: none; stroke: var(--cat-ink); stroke-width: 4.5; stroke-linecap: round; }
+.cat[data-skin=robot] .happy-eyes path { stroke: var(--robot-led); }
+.cat[data-mood=purr] .happy-eyes { opacity: 1; }
+.cat[data-mood=purr] .fur .eye { opacity: 0; }
+
+.pet-heart {
+  position: absolute;
+  pointer-events: none;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 1px var(--cat-ink);
+  will-change: transform, opacity;
+}
+.cat[data-skin=robot] .pet-heart { color: var(--robot-led); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat[data-mood=purr] .cat-svg { animation: purr .11s linear infinite alternate; }
+}
+@keyframes purr {
+  from { transform: translate(-.6px, 0) rotate(-.3deg); }
+  to { transform: translate(.6px, -.4px) rotate(.3deg); }
+}
+
+/* ---------- Homepage avatar (About Me merged into the homepage) ---------- */
+.intro-name {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 1.6vw, 1rem);
+  margin-bottom: 1.25rem;
+}
+/* a touch smaller than other page titles so it fits beside the photo */
+.intro .intro-name > h1#hello { margin: 0; font-size: clamp(2.2rem, 4.2vw, 3rem); }
+.intro-avatar {
+  flex: none;
+  width: clamp(3.5rem, 6vw, 4.25rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--highlight);
+  border: 1.5px solid var(--accent-line);
+}
+
+/* ---------- Link icons on publication pills ---------- */
+/* Add data-icon to a pill link to give it an icon:
+     paper · arxiv · code · data · hf · model · poster · slides · video · task · website
+   e.g. <a class="pill-link" data-icon="hf" href="https://huggingface.co/datasets/…">Data ↗</a>
+   GitHub, Hugging Face, arXiv and YouTube links get the right icon automatically. */
+.pill-link[data-icon]::before,
+.pill-link:is([href*="github.com"], [href*="arxiv.org"], [href*="huggingface.co"], [href*="youtube.com"], [href*="youtu.be"])::before,
+a.pub-badge--arxiv::before {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.pill-link[href*="github.com"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E"); }
+.pill-link[href*="arxiv.org"], a.pub-badge--arxiv { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5'/%3E%3C/svg%3E"); }
+.pill-link:is([href*="youtube.com"], [href*="youtu.be"]) { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="paper"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h4'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="arxiv"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9.5 12.5l5 5M14.5 12.5l-5 5'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="code"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="data"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5.5' rx='7' ry='2.5'/%3E%3Cpath d='M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="poster"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="slides"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18M4.5 4v10.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V4M12 15.5V20M8.5 20h7'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="video"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="task"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5.5h2.5V7a3 3 0 0 1-3 3M7 5.5H4.5V7a3 3 0 0 0 3 3'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="website"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'/%3E%3C/svg%3E"); }
+.pill-link[data-icon="model"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3Cpath d='M10 2.5V6M14 2.5V6M10 18v3.5M14 18v3.5M2.5 10H6M2.5 14H6M18 10h3.5M18 14h3.5'/%3E%3C/svg%3E"); }
+/* Hugging Face: the hugging-face emoji, in colour */
+.pill-link:is([data-icon="hf"], [href*="huggingface.co"]:not([data-icon]))::before {
+  content: "🤗";
+  width: auto;
+  height: auto;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 1.05em;
+  line-height: 1;
+}
+/* the icon replaces the trailing ↗ on publication pills */
+.pub-links .pill-link:is([data-icon], [href*="github.com"], [href*="arxiv.org"], [href*="huggingface.co"], [href*="youtube.com"], [href*="youtu.be"]) > [aria-hidden="true"] { display: none; }
