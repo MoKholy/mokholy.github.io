@@ -1,11 +1,14 @@
 // The Listening Room drawer: opening/closing, Spotify embeds, and the
 // "recommend me a song" form.
 
-// To receive recommendations without the visitor's email app, create a free
-// form at https://formspree.io and paste its endpoint into the form's
-// data-endpoint attribute (e.g. data-endpoint="https://formspree.io/f/abcdwxyz").
-// With no endpoint, submitting opens the visitor's email app with the
-// recommendation pre-filled.
+// Where recommendations go, in order of preference:
+//  1. SHEET_URL: the web app URL of the Apps Script in your Google Sheet
+//     (https://script.google.com/macros/s/…/exec). Each recommendation
+//     becomes a new row in the sheet.
+//  2. The form's data-endpoint attribute (e.g. a Formspree endpoint).
+//  3. Otherwise the visitor's email app opens with the recommendation filled in.
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzaFQXUIK2hXOsG51peovIzWqqINVDAbfxisTiellEc2cPPWu3zon20Tf57j-0UehzCfg/exec';
+
 const EMAIL = 'mohammed.elkholy@mbzuai.ac.ae';
 
 const room = document.querySelector('[data-listening-room]');
@@ -107,9 +110,10 @@ if (room) {
     const data = new FormData(form);
     if (String(data.get('_gotcha') || '').trim()) return done(); // bot
 
+    const sheet = SHEET_URL.trim();
     const endpoint = (form.dataset.endpoint || '').trim();
 
-    if (!endpoint) {
+    if (!sheet && !endpoint) {
       const name = String(data.get('name') || '').trim();
       const why = String(data.get('why') || '').trim();
       const body = [
@@ -129,8 +133,17 @@ if (room) {
       submit.textContent = 'Sending…';
     }
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-      if (!res.ok) throw new Error(String(res.status));
+      if (sheet) {
+        // Apps Script doesn't hand its reply back to other websites, so the
+        // request is sent "no-cors": if it goes out without a network error,
+        // it counts as sent.
+        const body = new URLSearchParams();
+        for (const k of ['song', 'why', 'name', '_gotcha']) body.append(k, String(data.get(k) || '').trim());
+        await fetch(sheet, { method: 'POST', mode: 'no-cors', body });
+      } else {
+        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        if (!res.ok) throw new Error(String(res.status));
+      }
       done();
     } catch {
       if (err) err.hidden = false;
