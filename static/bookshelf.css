@@ -44,6 +44,8 @@
   justify-content: center;
   transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .35s;
 }
+/* a faint edge so very dark spines don't vanish against the dark theme */
+[data-theme=dark] .bs-book { outline: 1px solid rgba(255, 255, 255, .09); outline-offset: -1px; }
 /* decorative bands near the top and bottom of each spine */
 .bs-book::before,
 .bs-book::after {
