@@ -328,11 +328,12 @@ a.pub-badge--arxiv::before {
    span keeps "Mohammed (Kholy)" readable for screen readers and copy/paste. */
 .intro-name .nickname {
   display: block;
-  margin-top: .2em;
-  font-size: .46em;
+  margin-top: .15em;
+  font-size: .6em;
   line-height: 1.1;
   font-style: normal;
-  color: var(--muted);
-  letter-spacing: .01em;
+  font-weight: 650;
+  color: var(--text);
+  letter-spacing: 0;
   white-space: nowrap;
 }
