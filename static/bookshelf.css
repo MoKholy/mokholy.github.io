@@ -92,6 +92,27 @@
 }
 .bs-gap { flex: 1 0 1.5rem; }
 
+/* "+" after the bookend: suggest a book. Looks like an empty slot. */
+.bs-add {
+  flex: none;
+  width: 36px;
+  height: 118px;
+  margin-left: 6px;
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: 4px 4px 1px 1px;
+  background: transparent;
+  color: var(--muted);
+  font: 300 1.7rem/1 var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), color .2s, border-color .2s, background-color .2s;
+}
+.bs-add:hover { color: var(--accent); border-color: var(--accent-line); background: var(--highlight); transform: translateY(-7px); }
+.bs-add[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); border-style: solid; background: var(--highlight); transform: translateY(-18px); }
+.bs-add:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
+
 .bs-cat {
   flex: none;
   width: 84px;
@@ -146,7 +167,9 @@
 .bs-leaf-2 { height: 46px; background: #6fae86; }
 .bs-leaf-3 { transform: rotate(30deg); background: #4f8a66; }
 
-/* ---- the selected book's details, under the shelf ---- */
+/* ---- the selected book's details (or the suggestion form), under the shelf ---- */
+.bs-suggest .lr-rec-title { margin-top: 0; }
+.bs-suggest .bs-form { margin-top: 1rem; max-width: 32rem; }
 .bs-detail { margin-top: .25rem; }
 /* the list items are display:flex in the page styles, which beats [hidden] */
 .bs-detail > li[hidden] { display: none !important; }
@@ -167,7 +190,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bs-book { animation: bs-drop .6s cubic-bezier(.3, .7, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+  .bs-book, .bs-add { animation: bs-drop .6s cubic-bezier(.3, .7, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
   .bs-cat-tail { animation: bs-tail 3.2s ease-in-out infinite; }
   .bs-cat-eyes { animation: bs-blink 4.5s steps(1, end) infinite; }
   .bs-cat-bulb { animation: bs-bulb 2.4s steps(1, end) infinite; }

@@ -2,14 +2,11 @@
 // "recommend me a song" form.
 
 // Where recommendations go, in order of preference:
-//  1. SHEET_URL: the web app URL of the Apps Script in your Google Sheet
-//     (https://script.google.com/macros/s/…/exec). Each recommendation
+//  1. The Google Sheet set in ./sheet.js (SHEET_URL). Each recommendation
 //     becomes a new row in the sheet.
 //  2. The form's data-endpoint attribute (e.g. a Formspree endpoint).
 //  3. Otherwise the visitor's email app opens with the recommendation filled in.
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzaFQXUIK2hXOsG51peovIzWqqINVDAbfxisTiellEc2cPPWu3zon20Tf57j-0UehzCfg/exec';
-
-const EMAIL = 'mohammed.elkholy@mbzuai.ac.ae';
+import { SHEET_URL, EMAIL, sendToSheet } from './sheet.js';
 
 const room = document.querySelector('[data-listening-room]');
 
@@ -134,12 +131,7 @@ if (room) {
     }
     try {
       if (sheet) {
-        // Apps Script doesn't hand its reply back to other websites, so the
-        // request is sent "no-cors": if it goes out without a network error,
-        // it counts as sent.
-        const body = new URLSearchParams();
-        for (const k of ['song', 'why', 'name', '_gotcha']) body.append(k, String(data.get(k) || '').trim());
-        await fetch(sheet, { method: 'POST', mode: 'no-cors', body });
+        await sendToSheet({ song: data.get('song'), why: data.get('why'), name: data.get('name'), _gotcha: data.get('_gotcha') });
       } else {
         const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
         if (!res.ok) throw new Error(String(res.status));
