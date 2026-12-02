@@ -337,3 +337,13 @@ a.pub-badge--arxiv::before {
   letter-spacing: 0;
   white-space: nowrap;
 }
+
+/* ---------- Rabbit Holes: book covers ---------- */
+/* Covers are portrait, so they get a book shape instead of the square thumb. */
+.rh-thumb.rh-cover {
+  width: 3.6rem;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--rule), 0 6px 14px -8px rgba(0, 0, 0, .45);
+}
